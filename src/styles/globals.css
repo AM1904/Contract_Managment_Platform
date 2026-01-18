@@ -1,0 +1,188 @@
+@import "tailwindcss";
+@plugin "tailwindcss-animate";
+
+@theme {
+  --radius: 0.5rem; 
+
+  /* Palette */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-serif: var(--font-playfair), ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+
+  /* Accordion Animations */
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+
+  /* Aurora Animations */
+  --animate-aurora-1: aurora-1 20s linear infinite;
+  --animate-aurora-2: aurora-2 12s ease-in-out infinite alternate;
+  --animate-aurora-3: aurora-3 15s ease-in-out infinite alternate;
+}
+
+/* Keyframes defined globally to avoid parser issues inside @theme */
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+
+@keyframes aurora-1 {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes aurora-2 {
+  0% { transform: translate(-10%, -10%) scale(1); opacity: 0.6; }
+  100% { transform: translate(10%, 10%) scale(1.2); opacity: 0.9; }
+}
+
+@keyframes aurora-3 {
+  0% { transform: translate(10%, 10%) scale(1); opacity: 0.6; }
+  100% { transform: translate(-10%, -10%) scale(0.8); opacity: 0.9; }
+}
+
+@layer utilities {
+  .border-border {
+    border-color: var(--color-border);
+  }
+  .bg-background {
+    background-color: var(--color-background);
+  }
+  .text-foreground {
+    color: var(--color-foreground);
+  }
+  .font-playfair {
+    font-family: var(--font-playfair);
+  }
+}
+
+@layer base {
+  :root {
+    /* 
+      ☀️ LIGHT MODE (Paper / Parchment Feel)
+      Bg: #E8E0D9 (Darker Paper / Latte)
+      Surface: #FFFFFF
+      Text Primary: #1F140D
+      Text Secondary: #5D4A41
+      Primary Btn: #48382F
+      Border: #D7CCC8
+    */
+    --background: #E8E0D9;
+    --foreground: #1F140D;
+
+    --card: #FFFFFF;
+    --card-foreground: #1F140D;
+
+    --popover: #FFFFFF;
+    --popover-foreground: #1F140D;
+
+    --primary: #48382F; 
+    --primary-foreground: #FFFFFF;
+
+    --secondary: #EFE7E1; 
+    --secondary-foreground: #34261E; 
+
+    --muted: #EFE7E1;
+    --muted-foreground: #725C52; 
+
+    --accent: #EFE7E1;
+    --accent-foreground: #1F140D;
+
+    --destructive: #5D4A41; 
+    --destructive-foreground: #FFFFFF;
+
+    --border: #E0D6CF;
+    --input: #E0D6CF;
+    --ring: #48382F;
+
+    --chart-1: #1F140D;
+    --chart-2: #34261E;
+    --chart-3: #48382F;
+    --chart-4: #5D4A41;
+    --chart-5: #725C52;
+
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    /* 🌙 DARK MODE (Coffee / Luxury) */
+    --background: #1F140D;
+    --foreground: #F5F0EB;
+
+    --card: #34261E;
+    --card-foreground: #F5F0EB;
+
+    --popover: #48382F;
+    --popover-foreground: #F5F0EB;
+
+    --primary: #866E63; 
+    --primary-foreground: #FFFFFF;
+
+    --secondary: #48382F; 
+    --secondary-foreground: #F5F0EB;
+
+    --muted: #48382F;
+    --muted-foreground: #725C52; 
+
+    --accent: #48382F;
+    --accent-foreground: #F5F0EB;
+
+    --destructive: #5D4A41;
+    --destructive-foreground: #FFFFFF;
+
+    --border: #5D4A41;
+    --input: #5D4A41;
+    --ring: #866E63;
+
+    --chart-1: #F5F0EB;
+    --chart-2: #9B8074;
+    --chart-3: #866E63;
+    --chart-4: #725C52;
+    --chart-5: #5D4A41;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground transition-colors duration-500 ease-in-out;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
